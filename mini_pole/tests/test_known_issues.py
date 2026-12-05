@@ -94,4 +94,4 @@ def test_mini_pole_amplitude_scale_invariance():
     w = fermionic_matsubara(50.0, 200)
     c = 1e6
     p = MiniPole(c * pole_sum(1j * w, AL, XL), w, err=c * 1e-10)
-    np.testing.assert_allclose(p.pole_location.real, XL, atol=1e-5)
+    np.testing.assert_allclose(p.pole_location, XL, atol=1e-5)  # complex: an imaginary shift must fail too

@@ -78,7 +78,6 @@ def test_bosonic_symmetric_mode_with_n0_zero():
     assert np.abs(pole_sum(1j * wb, p.pole_weight[:, 0, 0], p.pole_location) - G)[p.n0:].max() < 1e-9
 
 
-@pytest.mark.xfail(strict=True, reason="ESPRIT classifies data as real/imaginary with an absolute tolerance 1e-15")
 def test_esprit_type_detection_is_scale_invariant():
     x = np.linspace(0, 1, 101)
     h = 1e-17 * (np.exp((-3 + 5j) * x) + 0.5j * np.exp(-2 * x))  # complex data on a tiny scale

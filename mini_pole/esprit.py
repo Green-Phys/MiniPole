@@ -20,10 +20,12 @@ class ESPRIT:
         assert x_min < x_max
         assert err_type in ["abs", "rel"]
         
-        if np.max(np.abs(h_k.imag)) < tol:
+        #classify relative to the data scale, so that the result does not depend on the overall amplitude
+        h_scale = np.max(np.abs(h_k))
+        if np.max(np.abs(h_k.imag)) <= tol * h_scale:
             self.type = "real"
             self.h_k = np.array(h_k.real)
-        elif np.max(np.abs(h_k.real)) < tol:
+        elif np.max(np.abs(h_k.real)) <= tol * h_scale:
             self.type = "imag"
             self.h_k = np.array(1j * h_k.imag)
         else:

@@ -54,8 +54,6 @@ def test_rf_sing_vals_at_negative_frequency():
     np.testing.assert_allclose(p_neg.h_k, p_pos.h_k.conj(), rtol=0, atol=1e-10)
 
 
-@pytest.mark.xfail(raises=ValueError, strict=True,
-                   reason="ESPRIT.find_M_with_exp_decay takes max() of an empty array when the knee is at 0")
 def test_default_err_with_noise_only_element():
     """err=None (the default) must not crash on a matrix whose off-diagonal element is pure noise."""
     w = fermionic_matsubara(50.0, 200)

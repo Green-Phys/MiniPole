@@ -104,6 +104,11 @@ class ESPRIT:
         Find the maximum index for the exponentially decaying region.
         '''
         kneedle = KneeLocator(np.arange(self.S.size), np.log(self.S), S=1, curve='convex', direction='decreasing')
+        if kneedle.knee is None or kneedle.knee < 1:
+            #no exponentially decaying region (e.g., pure noise): fall back to a single term
+            self.dlogS = np.array([])
+            self.M = 1
+            return
         self.dlogS = np.abs(np.diff(np.log(self.S[:(kneedle.knee + 1)]), n=1))
         self.M = np.where(self.dlogS > self.dlogS.max() / 3)[0][-1] + 1
     

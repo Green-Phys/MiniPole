@@ -68,13 +68,13 @@ def test_default_err_with_noise_only_element():
     MiniPole(G, w)
 
 
-@pytest.mark.xfail(raises=AssertionError, strict=True,
-                   reason="symmetric mode builds ConMapGapless(w[n0]) and w[0] = 0 on a bosonic grid")
 def test_bosonic_symmetric_mode_with_n0_zero():
     wb = bosonic_matsubara(10.0, 100)
     xb, Ab = np.array([-5.0, -3.0, 3.0, 5.0]), np.array([-0.3, -0.5, 0.5, 0.3])
     G = pole_sum(1j * wb, Ab, xb)
-    p = MiniPole(G, wb, err=1e-10, symmetry=True, n0=0)
+    with pytest.warns(UserWarning, match="n0 = 1"):
+        p = MiniPole(G, wb, err=1e-10, symmetry=True, n0=0)
+    assert p.n0 == 1
     assert np.abs(pole_sum(1j * wb, p.pole_weight[:, 0, 0], p.pole_location) - G)[p.n0:].max() < 1e-9
 
 

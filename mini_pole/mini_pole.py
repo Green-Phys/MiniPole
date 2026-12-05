@@ -1,4 +1,5 @@
 import numpy as np
+import warnings
 import scipy.integrate as integrate
 from .esprit import ESPRIT
 from .con_map import ConMapGeneric, ConMapGapless
@@ -102,6 +103,11 @@ class MiniPole:
             assert isinstance(n0, int) and n0 >= 0
             self.err_max = max([self.p_o[i].err_max for i in range(self.n_orb ** 2)])
             self.n0 = n0
+        
+        #the gapless mapping needs w[n0] > 0, which fails for n0 = 0 on a bosonic grid (w[0] = 0)
+        if self.symmetry is True and self.w[self.n0] == 0.0:
+            warnings.warn("symmetry=True requires w[n0] > 0, but w[n0] = 0 (bosonic grid); using n0 = %d instead of %d." % (self.n0 + 1, self.n0))
+            self.n0 += 1
         
         if self.symmetry is False:
             #get the corresponding conformal mapping

@@ -14,6 +14,7 @@ setup(
     install_requires=[
         "numpy>=1.21.0",
         "scipy>=1.7.0",
+        "kneed",
     ],
     python_requires=">=3.8",
     classifiers=[

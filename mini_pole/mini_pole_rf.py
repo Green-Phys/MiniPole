@@ -71,7 +71,7 @@ class MiniPoleRf:
         if sing_vals is None:
             iter_theta = [[0, np.pi]]
         else:
-            sing_theta = np.concatenate(([0], np.sort(np.angle(self.con_map.w(sing_vals))), [np.pi]))
+            sing_theta = np.concatenate(([0], np.sort(np.abs(np.angle(self.con_map.w(sing_vals)))), [np.pi]))
             iter_theta = [[sing_theta[i], sing_theta[i+1]] for i in range(len(sing_theta) - 1)]
         
         self.h_k = np.zeros((k_max, len(G_approx)), dtype=np.complex128)
@@ -99,7 +99,7 @@ class MiniPoleRf:
             #maybe to be updated later
             iter_theta = [[1.e-12, 2.0 * np.pi - 1.e-12]]
         else:
-            sing_theta = np.concatenate(([1.e-12], np.sort(np.angle(self.con_map.w(sing_vals))), [2.0 * np.pi - 1.e-12]))
+            sing_theta = np.concatenate(([1.e-12], np.sort(np.mod(np.angle(self.con_map.w(sing_vals)), 2.0 * np.pi)), [2.0 * np.pi - 1.e-12]))
             iter_theta = [[sing_theta[i], sing_theta[i+1]] for i in range(len(sing_theta) - 1)]
         
         self.h_k = np.zeros((k_max, len(G_approx)), dtype=np.complex128)

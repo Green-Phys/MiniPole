@@ -44,8 +44,6 @@ def _semicircle(w0):
     return lambda x: np.vectorize(lambda t: semi_circle(t, w0, 0.5))(x)
 
 
-@pytest.mark.xfail(strict=True, reason="sing_vals at negative frequency map to angles in (-pi, 0), outside the "
-                                       "integration range [0, 2 pi], so the theta integral is not split there")
 def test_rf_sing_vals_at_negative_frequency():
     """Mirror images f(x) and f(-x) must give h_k related by complex conjugation."""
     opts = dict(func_type="real", interval_type="infinite", wp_max=1.0, err=1e-10, M=4, k_max=20)

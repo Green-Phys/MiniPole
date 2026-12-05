@@ -42,11 +42,10 @@ def test_cutoff_err_truncates_h_k(opts):
     np.testing.assert_allclose(p.pole_weight, A, atol=1e-9)
 
 
-@pytest.mark.xfail(raises=IndexError, strict=True,
-                   reason="cutoff_err never reached within k_max: np.where(...)[0][0] on an empty array")
 def test_cutoff_err_not_reached_within_k_max():
     # On [-8, 8] the pole at 0.2 - 0.1i maps to |w| ~ 0.99, so |h_k| > 1e-13 for all k < k_max.
-    p = MiniPoleRfDPR(A, XI, err=1e-12, cutoff_err=1e-13, **INTERVALS["finite"])
+    with pytest.warns(UserWarning, match="cutoff_err"):
+        p = MiniPoleRfDPR(A, XI, err=1e-12, cutoff_err=1e-13, **INTERVALS["finite"])
     np.testing.assert_allclose(p.pole_location, XI, atol=1e-9)
 
 

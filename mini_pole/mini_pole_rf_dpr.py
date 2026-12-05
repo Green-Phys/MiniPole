@@ -1,4 +1,5 @@
 import numpy as np
+import warnings
 from .con_map import ConMapRfFnt, ConMapRfInf
 from .esprit import ESPRIT
 
@@ -68,8 +69,11 @@ class MiniPoleRfDPR:
         self.h_k = V @ self.Al_p
         if cutoff_err is not None:
             cutoff = cutoff_err if cutoff_err_type == "abs" else np.abs(self.h_k[0]) * cutoff_err
-            idx = np.where(np.abs(self.h_k) < cutoff)[0][0]
-            self.h_k = self.h_k[:idx]
+            below = np.where(np.abs(self.h_k) < cutoff)[0]
+            if below.size > 0:
+                self.h_k = self.h_k[:below[0]]
+            else:
+                warnings.warn(f"cutoff_err = {cutoff_err} not reached within k_max = {self.h_k.shape[0]} contour integrals; using all of them.")
         
         #apply the Prony's approximation to recover poles
         self.find_poles()
